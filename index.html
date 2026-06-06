@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IaSmart Solutions Era | Digital Solutions Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#ffffff;color:#1a1a1a;line-height:1.6;overflow-x:hidden;}
+
+:root{
+  --black:#0f0f0f;
+  --dark:#1a1a1a;
+  --grey:#f5f5f5;
+  --light:#fafafa;
+  --mid:#6b7280;
+  --rule:#e5e7eb;
+  --accent:#1a1a1a;
+}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding:0 6%;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-mark{width:32px;height:32px;background:var(--black);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.78rem;font-weight:800;letter-spacing:-0.02em;}
+.nav-name{font-size:0.92rem;font-weight:700;color:var(--black);letter-spacing:-0.01em;}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+.nav-links a{color:var(--mid);text-decoration:none;font-size:0.82rem;font-weight:500;padding:6px 12px;border-radius:5px;transition:0.2s;}
+.nav-links a:hover{color:var(--black);background:var(--grey);}
+.nav-cta{background:var(--black)!important;color:#fff!important;font-weight:600!important;border-radius:5px;}
+.nav-cta:hover{background:#333!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:20px;height:1.5px;background:var(--black);border-radius:2px;transition:0.3s;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8rem 6% 5rem;text-align:center;background:#fff;border-bottom:1px solid var(--rule);}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--grey);border:1px solid var(--rule);color:var(--mid);padding:5px 14px;border-radius:999px;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:2rem;}
+.hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+h1{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-0.04em;color:var(--black);max-width:800px;}
+h1 em{font-style:normal;color:var(--mid);}
+.hero-sub{margin-top:1.5rem;font-size:1rem;color:var(--mid);max-width:480px;line-height:1.8;font-weight:400;}
+.hero-actions{display:flex;gap:10px;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;}
+.btn-dark{background:var(--black);color:#fff;padding:12px 24px;border-radius:6px;font-weight:600;font-size:0.85rem;text-decoration:none;letter-spacing:0.02em;transition:0.2s;border:none;cursor:pointer;}
+.btn-dark:hover{background:#333;transform:translateY(-1px);}
+.btn-light{background:#fff;color:var(--black);padding:12px 24px;border-radius:6px;font-weight:600;font-size:0.85rem;text-decoration:none;border:1px solid var(--rule);transition:0.2s;}
+.btn-light:hover{border-color:#9ca3af;}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--rule);}
+.hstat{text-align:center;}
+.hstat-n{font-size:2rem;font-weight:800;color:var(--black);letter-spacing:-0.04em;}
+.hstat-l{font-size:0.75rem;color:var(--mid);font-weight:500;margin-top:2px;}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--black);overflow:hidden;padding:14px 0;}
+.marquee{display:flex;gap:2.5rem;animation:marquee 28s linear infinite;width:max-content;}
+.marquee span{font-size:0.7rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.4);white-space:nowrap;}
+.marquee .dot{color:rgba(255,255,255,0.15);}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:6rem 6%;}
+.section.grey{background:var(--grey);}
+.section.white{background:#fff;}
+.sec-inner{max-width:1080px;margin:0 auto;}
+.sec-tag{font-size:0.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--mid);margin-bottom:10px;}
+h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-0.03em;color:var(--black);line-height:1.15;margin-bottom:10px;}
+.sec-lead{font-size:0.95rem;color:var(--mid);max-width:480px;line-height:1.8;margin-bottom:3rem;}
+.rule{width:32px;height:2px;background:var(--black);border-radius:2px;margin:12px 0 1.5rem;}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.svc{background:#fff;padding:1.8rem;transition:0.2s;cursor:default;}
+.svc:hover{background:var(--black);}
+.svc:hover .svc-icon,.svc:hover .svc-name,.svc:hover .svc-desc{color:#fff;}
+.svc-icon{font-size:1.4rem;margin-bottom:1rem;display:block;}
+.svc-name{font-size:0.9rem;font-weight:700;color:var(--black);margin-bottom:6px;transition:0.2s;}
+.svc-desc{font-size:0.8rem;color:var(--mid);line-height:1.65;transition:0.2s;}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;}
+.why-card{padding:1.8rem;border:1px solid var(--rule);border-radius:8px;background:#fff;transition:0.2s;}
+.why-card:hover{border-color:#9ca3af;box-shadow:0 4px 20px rgba(0,0,0,0.06);}
+.why-num{font-size:2rem;font-weight:800;color:var(--rule);letter-spacing:-0.04em;margin-bottom:0.8rem;line-height:1;}
+.why-title{font-size:0.9rem;font-weight:700;color:var(--black);margin-bottom:6px;}
+.why-desc{font-size:0.8rem;color:var(--mid);line-height:1.7;}
+
+/* PROCESS */
+.process-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border:1px solid var(--rule);}
+.step{padding:2rem;border-right:1px solid var(--rule);position:relative;}
+.step:last-child{border-right:none;}
+.step-num{font-size:0.68rem;font-weight:700;letter-spacing:0.14em;color:var(--mid);text-transform:uppercase;margin-bottom:1rem;}
+.step-title{font-size:0.92rem;font-weight:700;color:var(--black);margin-bottom:6px;}
+.step-desc{font-size:0.8rem;color:var(--mid);line-height:1.65;}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.testi{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:1.8rem;transition:0.2s;}
+.testi:hover{border-color:#9ca3af;}
+.testi-stars{color:#f59e0b;font-size:0.8rem;margin-bottom:1rem;}
+.testi-text{font-size:0.85rem;color:var(--dark);line-height:1.8;font-style:italic;margin-bottom:1.2rem;}
+.testi-foot{display:flex;align-items:center;gap:10px;padding-top:1rem;border-top:1px solid var(--rule);}
+.testi-av{width:36px;height:36px;border-radius:50%;background:var(--grey);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.testi-name{font-weight:700;font-size:0.85rem;color:var(--black);}
+.testi-role{font-size:0.72rem;color:var(--mid);}
+
+/* CTA BAND */
+.cta-band{background:var(--black);padding:5rem 6%;text-align:center;}
+.cta-band h2{color:#fff;margin-bottom:10px;}
+.cta-band p{color:rgba(255,255,255,0.5);font-size:0.92rem;max-width:420px;margin:0 auto 2rem;line-height:1.8;}
+.btn-white{background:#fff;color:var(--black);padding:12px 28px;border-radius:6px;font-weight:700;font-size:0.85rem;text-decoration:none;letter-spacing:0.02em;transition:0.2s;display:inline-block;}
+.btn-white:hover{background:#e5e7eb;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start;}
+.c-list{display:flex;flex-direction:column;gap:1px;border:1px solid var(--rule);}
+.c-item{padding:1.2rem 1.4rem;background:#fff;display:flex;align-items:flex-start;gap:12px;border-bottom:1px solid var(--rule);transition:0.2s;}
+.c-item:last-child{border-bottom:none;}
+.c-item:hover{background:var(--grey);}
+.c-ico{width:34px;height:34px;background:var(--black);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;}
+.c-lbl{font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);margin-bottom:3px;}
+.c-val{font-size:0.85rem;font-weight:500;color:var(--black);}
+.c-val a{color:var(--black);text-decoration:none;}
+.c-val a:hover{text-decoration:underline;}
+.form-wrap{background:var(--grey);border:1px solid var(--rule);border-radius:8px;padding:2.2rem;}
+.form-title{font-size:1.1rem;font-weight:800;letter-spacing:-0.02em;color:var(--black);margin-bottom:4px;}
+.form-sub{font-size:0.8rem;color:var(--mid);margin-bottom:1.6rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.fg label{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--dark);}
+.fg input,.fg select,.fg textarea{background:#fff;border:1px solid var(--rule);color:var(--black);padding:10px 12px;border-radius:5px;font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;transition:0.2s;-webkit-appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#9ca3af;box-shadow:0 0 0 3px rgba(0,0,0,0.04);}
+.fg select option{background:#fff;}
+.fg textarea{resize:vertical;min-height:110px;}
+.form-btn{width:100%;background:var(--black);color:#fff;border:none;padding:12px;border-radius:5px;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:0.2s;}
+.form-btn:hover{background:#333;}
+.form-note{font-size:0.7rem;color:var(--mid);text-align:center;margin-top:8px;}
+
+/* FOOTER */
+footer{background:#fff;border-top:1px solid var(--rule);padding:2rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.f-logo{display:flex;align-items:center;gap:8px;}
+.f-mark{width:26px;height:26px;background:var(--black);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.65rem;font-weight:800;}
+.f-name{font-size:0.82rem;font-weight:700;color:var(--black);}
+.f-links{display:flex;gap:1.5rem;}
+.f-links a{font-size:0.78rem;color:var(--mid);text-decoration:none;}
+.f-links a:hover{color:var(--black);}
+.f-copy{font-size:0.74rem;color:var(--mid);}
+
+/* RESPONSIVE */
+@media(max-width:880px){
+  .contact-grid{grid-template-columns:1fr;gap:2rem;}
+  .hero-stats{gap:1.5rem;}
+  .form-row{grid-template-columns:1fr;}
+  .process-steps{grid-template-columns:1fr 1fr;}
+  .step{border-bottom:1px solid var(--rule);}
+  .hamburger{display:flex;}
+  .nav-links{display:none;position:fixed;top:64px;left:0;right:0;background:#fff;flex-direction:column;align-items:center;padding:1.5rem;gap:8px;border-bottom:1px solid var(--rule);}
+  .nav-links.open{display:flex;}
+  footer{flex-direction:column;align-items:flex-start;gap:1.5rem;}
+}
+@media(max-width:600px){
+  .hero-stats{flex-direction:column;gap:1.2rem;}
+  .process-steps{grid-template-columns:1fr;}
+  h1{font-size:2.4rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">IA</div>
+    <span class="nav-name">IaSmart Solutions Era</span>
+  </div>
+  <ul class="nav-links" id="nav">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+  <div class="hamburger" id="hbg"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow"><span></span> Kaduna, Nigeria · Available Worldwide</div>
+  <h1>Smart Digital Solutions <em>for the Modern Era</em></h1>
+  <p class="hero-sub">We help businesses and individuals grow through web development, AI, data intelligence, cybersecurity, and digital marketing — all under one roof.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-dark">Start a Project</a>
+    <a href="#services" class="btn-light">Our Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">14+</div><div class="hstat-l">Services Offered</div></div>
+    <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l">Projects Delivered</div></div>
+    <div class="hstat"><div class="hstat-n">7+</div><div class="hstat-l">Years Experience</div></div>
+    <div class="hstat"><div class="hstat-n">24/7</div><div class="hstat-l">Support Available</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Web Development</span><span class="dot">◆</span>
+    <span>AI Prompt Engineering</span><span class="dot">◆</span>
+    <span>Data Analysis</span><span class="dot">◆</span>
+    <span>Cybersecurity</span><span class="dot">◆</span>
+    <span>Project Management</span><span class="dot">◆</span>
+    <span>SEO Optimization</span><span class="dot">◆</span>
+    <span>Virtual Assistant</span><span class="dot">◆</span>
+    <span>Google & Facebook Ads</span><span class="dot">◆</span>
+    <span>Firebase & GitHub</span><span class="dot">◆</span>
+    <span>Digital Literacy</span><span class="dot">◆</span>
+    <span>Data Enumeration</span><span class="dot">◆</span>
+    <span>Web Development</span><span class="dot">◆</span>
+    <span>AI Prompt Engineering</span><span class="dot">◆</span>
+    <span>Data Analysis</span><span class="dot">◆</span>
+    <span>Cybersecurity</span><span class="dot">◆</span>
+    <span>Project Management</span><span class="dot">◆</span>
+    <span>SEO Optimization</span><span class="dot">◆</span>
+    <span>Virtual Assistant</span><span class="dot">◆</span>
+    <span>Google & Facebook Ads</span><span class="dot">◆</span>
+    <span>Firebase & GitHub</span><span class="dot">◆</span>
+    <span>Digital Literacy</span><span class="dot">◆</span>
+    <span>Data Enumeration</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section white">
+  <div class="sec-inner">
+    <div class="sec-tag">What We Offer</div>
+    <h2>Our Services</h2>
+    <div class="rule"></div>
+    <p class="sec-lead">Comprehensive digital solutions tailored to help your business grow, operate efficiently, and stay secure.</p>
+  </div>
+  <div class="sec-inner">
+    <div class="services-grid">
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Web Development</div><div class="svc-desc">Fast, responsive, and secure websites built with modern frameworks, Firebase, and GitHub.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Virtual Assistant</div><div class="svc-desc">Remote administrative support — scheduling, email, research, and operations handled professionally.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Project Management</div><div class="svc-desc">End-to-end project coordination to keep your team on time, on budget, and on target.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">AI Prompt Engineering</div><div class="svc-desc">Precision-crafted AI prompts that maximize output quality and boost productivity.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Data Analysis</div><div class="svc-desc">Transforming raw data into actionable insights using Excel and Power BI dashboards.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">SEO Optimization</div><div class="svc-desc">Technical and content SEO strategies that put your business in front of the right audience.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Computer Engineering</div><div class="svc-desc">Hardware setup, networking, troubleshooting, and full technical support.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Firebase & GitHub</div><div class="svc-desc">Real-time databases, authentication, and streamlined CI/CD workflows.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Google & Facebook Ads</div><div class="svc-desc">Targeted ad campaigns that maximize ROI from creative to performance reporting.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Cybersecurity</div><div class="svc-desc">Vulnerability assessments, security hardening, and threat monitoring for your systems.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Digital Literacy</div><div class="svc-desc">Training individuals and teams with the digital skills needed for today's workplace.</div></div>
+      <div class="svc"><span class="svc-icon"></span><div class="svc-name">Data Enumeration</div><div class="svc-desc">Systematic data collection, validation, and management for research and organizations.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="section grey">
+  <div class="sec-inner">
+    <div class="sec-tag">Why Choose Us</div>
+    <h2>The IaSmart Difference</h2>
+    <div class="rule"></div>
+    <p class="sec-lead">We don't just deliver work — we deliver results that move your business forward.</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-num">01</div><div class="why-title">All-in-One Expertise</div><div class="why-desc">14+ digital services from a single trusted provider. No need to juggle multiple agencies or freelancers.</div></div>
+      <div class="why-card"><div class="why-num">02</div><div class="why-title">Results-Driven</div><div class="why-desc">Every project is measured by outcomes — traffic, conversions, efficiency, and business growth.</div></div>
+      <div class="why-card"><div class="why-num">03</div><div class="why-title">Reliable & Punctual</div><div class="why-desc">We respect your time. Deadlines are commitments, not suggestions. Projects delivered on schedule.</div></div>
+      <div class="why-card"><div class="why-num">04</div><div class="why-title">Local + Global</div><div class="why-desc">Based in Kaduna, Nigeria — with experience serving clients and institutions across the country and beyond.</div></div>
+      <div class="why-card"><div class="why-num">05</div><div class="why-title">Certified & Qualified</div><div class="why-desc">BSc Computer Science, 9+ professional certifications including Cybersecurity, DISCET, and Google Ads.</div></div>
+      <div class="why-card"><div class="why-num">06</div><div class="why-title">24/7 Support</div><div class="why-desc">We are available when you need us — responsive communication across email, phone, and WhatsApp.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section white">
+  <div class="sec-inner">
+    <div class="sec-tag">How We Work</div>
+    <h2>Our Process</h2>
+    <div class="rule"></div>
+    <p class="sec-lead">Simple, transparent, and collaborative — from the first message to final delivery.</p>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">Step 01</div><div class="step-title">Discovery</div><div class="step-desc">We listen to understand your goals, challenges, and timeline before recommending any solution.</div></div>
+      <div class="step"><div class="step-num">Step 02</div><div class="step-title">Strategy</div><div class="step-desc">We design a clear plan with defined deliverables, milestones, and expected outcomes.</div></div>
+      <div class="step"><div class="step-num">Step 03</div><div class="step-title">Execution</div><div class="step-desc">Our team builds, trains, or implements the solution with regular progress updates.</div></div>
+      <div class="step"><div class="step-num">Step 04</div><div class="step-title">Delivery & Support</div><div class="step-desc">We hand over the final product and stay available for follow-up, fixes, and ongoing support.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section grey">
+  <div class="sec-inner">
+    <div class="sec-tag">Client Reviews</div>
+    <h2>What People Say</h2>
+    <div class="rule"></div>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Abdullahi demonstrated exceptional competence as an ICT instructor. His ability to simplify complex computer concepts for students was remarkable and significantly improved our lab's productivity.</p>
+        <div class="testi-foot"><div class="testi-av"></div><div><div class="testi-name">Abba Muhammed Maiyab</div><div class="testi-role">ICT Director, College of Education Billiri</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Working with Abdullahi was a great experience. He brought strong technical skills and a reliable work ethic. His backend development contributions were solid and professionally executed.</p>
+        <div class="testi-foot"><div class="testi-av"></div><div><div class="testi-name">Mr Abdulhakim Abdulalim</div><div class="testi-role">Software Engineer, TajBank Ltd</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Abdullahi's technical depth in Computer Science and commitment to excellence make him one of our most promising graduates. His research capabilities and professional conduct are outstanding.</p>
+        <div class="testi-foot"><div class="testi-av">🎓</div><div><div class="testi-name">Prof Bashiru Suleiman</div><div class="testi-role">Professor, Federal University Gusau</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Ready to Get Started?</h2>
+  <p>Let's discuss your project and find the best solution for your goals. First consultation is free.</p>
+  <a href="#contact" class="btn-white">Book a Free Consultation</a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="section white">
+  <div class="sec-inner">
+    <div class="sec-tag">Get In Touch</div>
+    <h2>Contact Us</h2>
+    <div class="rule"></div>
+    <p class="sec-lead">Send us a message and we'll respond within 24 hours.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="c-list">
+          <div class="c-item"><div class="c-ico"></div><div><div class="c-lbl">Address</div><div class="c-val">C42 Ademola Hassan Street, New Afaka Mando, Kaduna, KD 800238</div></div></div>
+          <div class="c-item"><div class="c-ico"></div><div><div class="c-lbl">Business Email</div><div class="c-val"><a href="mailto:IaSmartSolutionsEra@gmail.com">IaSmartSolutionsEra@gmail.com</a></div></div></div>
+          <div class="c-item"><div class="c-ico"></div><div><div class="c-lbl">Personal Email</div><div class="c-val"><a href="mailto:Abdulismaade@gmail.com">Abdulismaade@gmail.com</a></div></div></div>
+          <div class="c-item"><div class="c-ico"></div><div><div class="c-lbl">Phone / WhatsApp</div><div class="c-val"><a href="tel:+2348102423344">+234 810 242 3344</a><br/><a href="tel:+2349154313841">+234 915 431 3841</a><br/><a href="tel:+2347080373428">+234 708 037 3428</a></div></div></div>
+          <div class="c-item"><div class="c-ico"></div><div><div class="c-lbl">LinkedIn</div><div class="c-val"><a href="https://linkedin.com/in/abdullahi-ismail-1a1683262" target="_blank">abdullahi-ismail-1a1683262</a></div></div></div>
+        </div>
+      </div>
+      <div class="form-wrap">
+        <div class="form-title">Send a Message</div>
+        <div class="form-sub">We'll get back to you within 24 hours.</div>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="88feafaa-94ef-4913-a927-4a009425cb2b "/>
+          <input type="hidden" name="subject" value="YOUR_WEB3FORMS_ACCESS_KEY"/>
+          <input type="hidden" name="redirect" value="https://web3forms.com/success"/>
+          <div class="form-row">
+            <div class="fg"><label>First Name</label><input type="text" name="first_name" placeholder="John" required/></div>
+            <div class="fg"><label>Last Name</label><input type="text" name="last_name" placeholder="Doe" required/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" name="email" placeholder="john@example.com" required/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" name="phone" placeholder="+234 800 000 0000"/></div>
+          <div class="fg">
+            <label>Service Needed</label>
+            <select name="service" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option>Web Development</option>
+              <option>Virtual Assistant</option>
+              <option>Project Management</option>
+              <option>AI Prompt Engineering</option>
+              <option>Data Analysis</option>
+              <option>SEO Optimization</option>
+              <option>Computer Engineering</option>
+              <option>Firebase & GitHub</option>
+              <option>Google & Facebook Ads</option>
+              <option>Cybersecurity</option>
+              <option>Digital Literacy Training</option>
+              <option>Data Enumeration / Data Officer</option>
+              <option>Other / Multiple Services</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message</label><textarea name="message" placeholder="Tell us about your project, timeline, and budget…" required></textarea></div>
+          <button type="submit" class="form-btn">Send Message</button>
+          <div class="form-note">Sent directly to IaSmartSolutionsEra@gmail.com</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">
+    <div class="f-mark">IA</div>
+    <span class="f-name">IaSmart Solutions Era</span>
+  </div>
+  <div class="f-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="f-copy">© 2025 IaSmart Solutions Era · Kaduna, Nigeria</div>
+</footer>
+
+<script>
+const hbg = document.getElementById('hbg');
+const nav = document.getElementById('nav');
+hbg.addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}
+}),{threshold:0.08});
+document.querySelectorAll('.svc,.why-card,.step,.testi,.c-item,.hstat').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(16px)';
+  el.style.transition='opacity 0.5s ease,transform 0.5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
